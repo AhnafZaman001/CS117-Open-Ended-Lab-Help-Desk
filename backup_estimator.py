@@ -1,4 +1,5 @@
-# CS-117 Open-Ended Lab - Backup estimator (base version)
+# CS-117 Open-Ended Lab - Backup estimator
+# Own feature: number of backup copies (storage and time are multiplied by the copies)
 # Author: Muhammad Ahnaf (CMS 590228, BSCS-16 Section C)
 
 MB_PER_GB = 1024          # 1 GB = 1024 MB
@@ -45,18 +46,22 @@ for number in range(1, file_count + 1):
 
 storage_gb = ask_positive_float("Available storage in GB: ")
 speed_mbps = ask_positive_float("Upload speed in Mbps: ")
+copies = ask_positive_int("Number of backup copies: ")      # own feature
 
 storage_mb = storage_gb * MB_PER_GB
 total_gb = total_mb / MB_PER_GB
-seconds = (total_mb * 8) / speed_mbps      # MB x 8 = megabits, then divide by Mbps
+needed_mb = total_mb * copies              # every copy takes the same space
+seconds = (needed_mb * 8) / speed_mbps     # MB x 8 = megabits, then divide by Mbps
 minutes = seconds / 60
 
 print()
 print("----- Result -----")
-print("Total size:", round(total_mb, 2), "MB (", round(total_gb, 3), "GB )")
+print("Size of one copy:", round(total_mb, 2), "MB (", round(total_gb, 3), "GB )")
+print("Backup copies:", copies)
+print("Total to store:", round(needed_mb, 2), "MB")
 print("Estimated time:", round(seconds, 2), "seconds (", round(minutes, 2), "minutes )")
 
-if total_mb <= storage_mb:
-    print("The backup FITS. Space left:", round(storage_mb - total_mb, 2), "MB")
+if needed_mb <= storage_mb:
+    print("The backup FITS. Space left:", round(storage_mb - needed_mb, 2), "MB")
 else:
-    print("The backup does NOT fit. It needs", round(total_mb - storage_mb, 2), "MB more space.")
+    print("The backup does NOT fit. It needs", round(needed_mb - storage_mb, 2), "MB more space.")
