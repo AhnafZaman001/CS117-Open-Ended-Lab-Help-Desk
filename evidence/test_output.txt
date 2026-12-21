@@ -1,0 +1,16 @@
+============================================================
+Test 1: normal case
+  [PASS] expects: Total to store: 1000.0 MB
+  [PASS] expects: Estimated time: 100.0 seconds ( 1.67 minutes )
+  [PASS] expects: The backup FITS. Space left: 1048.0 MB
+============================================================
+Test 2: invalid input (0, -5, abc)
+  [PASS] expects: The number must be greater than 0.
+  [PASS] expects: Please type a number, for example 12.5.
+  [PASS] expects: Estimated time: 48.0 seconds
+============================================================
+Test 3: backup does not fit
+  [PASS] expects: The backup does NOT fit. It needs 952.0 MB more space.
+  [PASS] expects: Estimated time: 240.0 seconds
+============================================================
+RESULT: 3 of 3 tests passed
